@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "inlay-fit",
+  "name": "Inlay Fit",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "licence": "MIT",
+  "min_app_version": "0.60.0",
+  "summary": "Checks an inlay shape against your router bit, shows what it can't cut, and makes a pocket and mirrored plug that fit.",
+  "description": "README.md",
+  "category": "tools",
+  "tags": [
+    "inlay",
+    "cnc",
+    "router",
+    "woodworking",
+    "tbn",
+    "end-mill",
+    "pocket",
+    "plug",
+    "dxf",
+    "v-carve"
+  ],
+  "permissions": [
+    "commands:appearance",
+    "commands:browser",
+    "commands:document",
+    "commands:plugin",
+    "commands:sketch",
+    "commands:storage",
+    "commands:surface",
+    "commands:timeline"
+  ],
+  "files": [
+    {
+      "asset": "inlay-fit-1.0.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "docs/workshop/cover.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/workshop/01-dialog.jpg",
+      "role": "image"
+    },
+    {
+      "path": "docs/workshop/02-check.jpg",
+      "role": "image"
+    },
+    {
+      "path": "docs/workshop/03-close-up.jpg",
+      "role": "image"
+    },
+    {
+      "path": "docs/workshop/04-pocket-and-plug.jpg",
+      "role": "image"
+    },
+    {
+      "path": "docs/workshop/05-inlay-within-inlay.jpg",
+      "role": "image"
+    },
+    {
+      "path": "docs/workshop/06-sketch-names.jpg",
+      "role": "image"
+    }
+  ]
+}

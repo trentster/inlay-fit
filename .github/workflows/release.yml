@@ -1,0 +1,38 @@
+name: release
+# Runs when a release is published on GitHub (Releases > Draft a new release > Publish).
+# Builds the plugin and attaches inlay-fit-<version>.zip to that release.
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches the version
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          cargo_ver=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          json_ver=$(python3 -c 'import json;print(json.load(open("plugin.json"))["version"])')
+          shop_ver=$(python3 -c 'import json;m=json.load(open("solidcraft-workshop.json"));z=[f["asset"] for f in m["files"] if f["role"]=="package"];print(m["version"] if z==["inlay-fit-%s.zip"%m["version"]] else "its package asset name")')
+          [ "$ver" = "$cargo_ver" ] && [ "$ver" = "$json_ver" ] && [ "$ver" = "$shop_ver" ] || { echo "tag $ver, Cargo.toml $cargo_ver, plugin.json $json_ver, solidcraft-workshop.json $shop_ver"; exit 1; }
+          echo "VERSION=$ver" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-tools
+      - run: cargo test --lib
+      - run: ./build.sh
+      - name: Package
+        run: |
+          mkdir -p out
+          (cd dist && zip -r "../out/inlay-fit-${VERSION}.zip" inlay-fit)
+          (cd out && sha256sum "inlay-fit-${VERSION}.zip" > "inlay-fit-${VERSION}.zip.sha256")
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" out/* --clobber

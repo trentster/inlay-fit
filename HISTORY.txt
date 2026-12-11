@@ -1,0 +1,24 @@
+-------  2026-12-11 1.0.0: panel closes after Apply; first release
+-------  2026-12-11 0.4.10: shorter sketch names
+-------  2026-12-11 0.4.9: bit type, then size (after the commits below; git history not carried)
+9e45097 2026-12-11 Ignore build output and zips
+1b0dd37 2026-12-11 0.4.8: TBNs named by radius, as sold
+ed91fb1 2026-12-11 0.4.7: TBN
+3610801 2026-12-11 0.4.6: size-first bit names
+4452e34 2026-12-11 0.4.5: tapered bits named by tip diameter everywhere
+8bf9387 2026-12-11 0.4.5: full bit names, wider dialog
+d83c55b 2026-12-11 0.4.4: shorter bit names for the docked dialog
+4bc12a0 2026-12-11 0.4.3: keep Apply off the ribbon
+663c19b 2026-12-11 0.4.2: layers' plugs keep their places, key below the table, no Check again
+56d97af 2026-12-11 0.4.1: colour key above the table
+71888ef 2026-12-11 0.4.0: Apply asks about the plug, last bit kept, Fixed panel, numbered layers
+53a9566 2026-12-11 0.3.1: follow splines drawn through points
+c694095 2026-12-11 0.3.0: pocket and plug, fit gap, one outline per check, original hidden in a group, clearer panel
+de8a642 2026-12-11 0.2.1: panel fixes, reopen panel, hide hair-thin changes
+89982c4 2026-12-11 0.2.0: check, compare bits, apply fix (panel, grouped preview)
+9ff0453 2026-12-11 0.1.5: changes in solid red and blue
+2350d23 2026-12-11 0.1.4: no Preview box (it showed nothing for new sketches)
+886500b 2026-12-11 0.1.3: show what changes as red (lost) and blue (filled) areas
+b1e32d6 2026-12-11 0.1.2: marks on trimmed tips, merged nearby marks, one Fit heading
+5a1603f 2026-12-11 0.1.1: robust fitting on detailed artwork (i_overlay), drawn as fine lines
+81bcbfa 2026-12-11 Inlay Fit 0.1.0: check and fit an inlay shape for a router bit

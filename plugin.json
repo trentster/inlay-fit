@@ -1,0 +1,556 @@
+{
+  "id": "inlay-fit",
+  "name": "Inlay Fit",
+  "version": "1.0.0",
+  "description": "Checks an inlay shape against your router bit, shows every spot the bit can't cut, and makes a version that both the pocket and the plug can be cut from.",
+  "capabilities": [
+    "commands@0.2",
+    "storage@0.1",
+    "user-storage@0.1",
+    "forms@0.1",
+    "ui@0.1",
+    "dialog@0.1"
+  ],
+  "updates": {
+    "github": "trentster/inlay-fit"
+  },
+  "runtime": {
+    "module": "plugin.wasm",
+    "commands": [
+      "appearance.assign",
+      "browser.group",
+      "browser.move",
+      "browser.ungroup",
+      "browser.visibility",
+      "plugin.preview",
+      "sketch.arc.center_point",
+      "sketch.create",
+      "sketch.finish",
+      "sketch.inspect",
+      "sketch.line",
+      "sketch.set_color",
+      "sketch.spline.fit_tolerance",
+      "storage.get",
+      "storage.patch",
+      "surface.patch",
+      "timeline.delete",
+      "timeline.group",
+      "timeline.move_to_group",
+      "timeline.rename",
+      "timeline.ungroup",
+      "document.inspect"
+    ],
+    "limits": {
+      "fuel": 100000000000,
+      "memory_mib": 128,
+      "deadline_ms": 30000,
+      "host_calls": 256
+    },
+    "ribbon_groups": [
+      {
+        "label": "Inlay",
+        "icon": "icons/inlay-fit.svg",
+        "entries": [
+          "fit",
+          "show-panel"
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "name": "fit",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Inlay Fit",
+          "description": "Make a shape your bit can cut as a pocket and a plug",
+          "x-solidcraft-icon": "icons/inlay-fit.svg",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-preview": false,
+          "required": [
+            "shape",
+            "kind"
+          ],
+          "properties": {
+            "shape": {
+              "type": "array",
+              "title": "Shape",
+              "description": "Click inside one outline (an inserted DXF, or any closed sketch outline). For an inlay within an inlay, check each layer on its own.",
+              "minItems": 1,
+              "items": {
+                "type": "object"
+              },
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "profile"
+                ]
+              },
+              "x-solidcraft-section": "Shape",
+              "maxItems": 1
+            },
+            "kind": {
+              "type": "string",
+              "title": "Bit type",
+              "description": "Pick the kind of bit, then its size",
+              "default": "inch",
+              "oneOf": [
+                {
+                  "const": "tbn",
+                  "title": "TBN"
+                },
+                {
+                  "const": "inch",
+                  "title": "End mill (inch)"
+                },
+                {
+                  "const": "mm",
+                  "title": "End mill (mm)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom"
+                }
+              ],
+              "x-solidcraft-section": "Bit"
+            },
+            "bit_tbn": {
+              "type": "string",
+              "title": "Size",
+              "description": "The finishing bit that cuts both the pocket and the plug",
+              "default": "tbn-r1/32-5.38",
+              "oneOf": [
+                {
+                  "const": "tbn-r0.25-5.26",
+                  "title": "0.25 mm · 5.26°"
+                },
+                {
+                  "const": "tbn-r1/32-5.38",
+                  "title": "1/32\" · 5.38°"
+                },
+                {
+                  "const": "tbn-r1/16-3.58",
+                  "title": "1/16\" · 3.58°"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "kind",
+                "eq": "tbn"
+              }
+            },
+            "bit_inch": {
+              "type": "string",
+              "title": "Size",
+              "description": "The finishing bit that cuts both the pocket and the plug",
+              "default": "em-1/8",
+              "oneOf": [
+                {
+                  "const": "em-1/16",
+                  "title": "1/16\" · 1.5875 mm"
+                },
+                {
+                  "const": "em-1/8",
+                  "title": "1/8\" · 3.175 mm"
+                },
+                {
+                  "const": "em-1/4",
+                  "title": "1/4\" · 6.35 mm"
+                },
+                {
+                  "const": "em-3/8",
+                  "title": "3/8\" · 9.525 mm"
+                },
+                {
+                  "const": "em-1/2",
+                  "title": "1/2\" · 12.7 mm"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "kind",
+                "eq": "inch"
+              }
+            },
+            "bit_mm": {
+              "type": "string",
+              "title": "Size",
+              "description": "The finishing bit that cuts both the pocket and the plug",
+              "default": "em-3.1",
+              "oneOf": [
+                {
+                  "const": "em-1",
+                  "title": "1 mm"
+                },
+                {
+                  "const": "em-1.5",
+                  "title": "1.5 mm"
+                },
+                {
+                  "const": "em-2",
+                  "title": "2 mm"
+                },
+                {
+                  "const": "em-2.5",
+                  "title": "2.5 mm"
+                },
+                {
+                  "const": "em-3",
+                  "title": "3 mm"
+                },
+                {
+                  "const": "em-3.1",
+                  "title": "3.1 mm"
+                },
+                {
+                  "const": "em-4",
+                  "title": "4 mm"
+                },
+                {
+                  "const": "em-5",
+                  "title": "5 mm"
+                },
+                {
+                  "const": "em-6",
+                  "title": "6 mm"
+                },
+                {
+                  "const": "em-8",
+                  "title": "8 mm"
+                },
+                {
+                  "const": "em-10",
+                  "title": "10 mm"
+                },
+                {
+                  "const": "em-12",
+                  "title": "12 mm"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "kind",
+                "eq": "mm"
+              }
+            },
+            "bit_type": {
+              "type": "string",
+              "title": "Custom bit",
+              "description": "The shape of your bit's cutting end",
+              "default": "flat",
+              "oneOf": [
+                {
+                  "const": "flat",
+                  "title": "End mill"
+                },
+                {
+                  "const": "tapered",
+                  "title": "TBN"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "kind",
+                "eq": "custom"
+              }
+            },
+            "diameter": {
+              "type": "number",
+              "title": "Diameter",
+              "description": "The bit's cutting diameter",
+              "default": 3.175,
+              "minimum": 0.1,
+              "maximum": 100,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "all": [
+                  {
+                    "field": "kind",
+                    "eq": "custom"
+                  },
+                  {
+                    "not": {
+                      "field": "bit_type",
+                      "eq": "tapered"
+                    }
+                  }
+                ]
+              }
+            },
+            "tip_radius": {
+              "type": "number",
+              "title": "Tip radius",
+              "description": "The radius of the ball at the tip (half the tip diameter)",
+              "default": 0.25,
+              "minimum": 0.01,
+              "maximum": 25,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "all": [
+                  {
+                    "field": "kind",
+                    "eq": "custom"
+                  },
+                  {
+                    "field": "bit_type",
+                    "eq": "tapered"
+                  }
+                ]
+              }
+            },
+            "angle": {
+              "type": "number",
+              "title": "Angle per side",
+              "description": "The taper angle on one side of the bit, as most makers print it. If yours gives the full (included) angle, enter half of it.",
+              "default": 5,
+              "minimum": 0.1,
+              "maximum": 45,
+              "x-solidcraft-visible-when": {
+                "all": [
+                  {
+                    "field": "kind",
+                    "eq": "custom"
+                  },
+                  {
+                    "field": "bit_type",
+                    "eq": "tapered"
+                  }
+                ]
+              }
+            },
+            "depth": {
+              "type": "number",
+              "title": "Inlay depth",
+              "description": "How deep the pocket is cut. A tapered bit is wider higher up, so deeper inlays need rounder corners. (An end mill is the same width at any depth.)",
+              "default": 3,
+              "minimum": 0.1,
+              "maximum": 200,
+              "unit": "mm",
+              "x-solidcraft-enabled-when": {
+                "any": [
+                  {
+                    "field": "kind",
+                    "eq": "tbn"
+                  },
+                  {
+                    "all": [
+                      {
+                        "field": "kind",
+                        "eq": "custom"
+                      },
+                      {
+                        "field": "bit_type",
+                        "eq": "tapered"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "extra": {
+              "type": "number",
+              "title": "Extra rounding",
+              "description": "Rounds every corner a little more than the bit needs, for an easier fit",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 10,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit"
+            }
+          }
+        }
+      },
+      {
+        "name": "change-bit",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Change bit",
+          "description": "Open Inlay Fit again with the same shape, to try another bit",
+          "properties": {},
+          "additionalProperties": true
+        }
+      },
+      {
+        "name": "apply-ask",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Apply fix…",
+          "description": "Ask about the plug, then apply the fix",
+          "properties": {},
+          "additionalProperties": true
+        }
+      },
+      {
+        "name": "apply",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Apply fix",
+          "description": "Keep the fitted outline as the pocket and remove the preview. Your original drawing is kept, hidden.",
+          "properties": {
+            "make_plug": {
+              "type": "boolean",
+              "title": "Make the plug too",
+              "description": "A mirrored copy of the pocket (the plug goes in face down), set beside it",
+              "default": true
+            },
+            "plug_gap": {
+              "type": "number",
+              "title": "Plug fit gap",
+              "description": "Makes the plug this much smaller all round, so it presses in without forcing (like a pocket allowance). 0 keeps it exactly the pocket's size.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "make_plug",
+                "eq": true
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "dialog_hook": true
+      },
+      {
+        "name": "discard",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Discard",
+          "description": "Remove the preview and leave your drawing as it was",
+          "properties": {},
+          "additionalProperties": true
+        }
+      },
+      {
+        "name": "show-panel",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Inlay Fit panel",
+          "description": "Bring back the Inlay Fit panel, with the check in progress",
+          "x-solidcraft-icon": "icons/inlay-panel.svg",
+          "properties": {},
+          "additionalProperties": true
+        }
+      }
+    ],
+    "ui": {
+      "ui_version": 1,
+      "panels": [
+        {
+          "id": "inlay",
+          "title": "Check",
+          "zones": [
+            "right",
+            "left",
+            "bottom"
+          ],
+          "layout": {
+            "root": 0,
+            "nodes": [
+              {
+                "widget": {
+                  "group": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "toolbar": [
+                    {
+                      "label": "Change bit",
+                      "icon": null,
+                      "entry": "change-bit"
+                    },
+                    {
+                      "label": "Apply fix",
+                      "icon": null,
+                      "entry": "apply-ask"
+                    },
+                    {
+                      "label": "Discard",
+                      "icon": null,
+                      "entry": "discard"
+                    }
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/summary",
+                    "row_id": "id",
+                    "columns": [
+                      {
+                        "key": "line",
+                        "label": "Result",
+                        "unit": null
+                      }
+                    ],
+                    "select": "none",
+                    "on_select": null,
+                    "on_edit": null
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "text": "Red: too fine to cut · Blue: too tight to reach"
+                }
+              }
+            ]
+          },
+          "initially_visible": false,
+          "default_height": 260
+        },
+        {
+          "id": "inlay-done",
+          "title": "Fixed",
+          "zones": [
+            "right",
+            "left",
+            "bottom"
+          ],
+          "layout": {
+            "root": 0,
+            "nodes": [
+              {
+                "widget": {
+                  "group": [
+                    1
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/summary",
+                    "row_id": "id",
+                    "columns": [
+                      {
+                        "key": "line",
+                        "label": "Result",
+                        "unit": null
+                      }
+                    ],
+                    "select": "none",
+                    "on_select": "apply",
+                    "on_edit": null
+                  }
+                }
+              }
+            ]
+          },
+          "initially_visible": false,
+          "default_height": 200
+        }
+      ],
+      "workspaces": []
+    },
+    "data_format": 1
+  }
+}
