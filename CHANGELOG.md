@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+- On SolidCraft 0.63 and newer: the **Inlay Fit panel** button opens the panel straight away (no empty dialog first), and the dialogs' buttons say **Check** and **Apply** instead of Run. Older SolidCraft versions work as before.
+- One fewer permission asked for: the plugin no longer lists a preview command it never used.
+
 ## 1.0.0
 First release. Inlay Fit checks an inlay shape against your router bit and fixes it, so the pocket and the plug can both be cut and fit.
 - Pick one outline (from an inserted DXF or any sketch) and your bit: a TBN, an inch or mm end mill, or your own.

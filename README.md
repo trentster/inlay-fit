@@ -20,7 +20,7 @@ Or, without downloading: in **File ▸ Plugins…** click **Install from URL…*
 
 SolidCraft offers new versions on the plugin's card in **File ▸ Plugins…** when they're released.
 
-You need SolidCraft 0.60 or newer. Tested on 0.60.2.
+You need SolidCraft 0.60 or newer. Tested on 0.60.2 and 0.63.
 
 ## Use
 

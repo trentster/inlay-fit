@@ -57,6 +57,10 @@
 - **Bit type, then size.** SolidCraft dropdowns can't show group headings or dividers (checked in its source, 0.60.2), so one sorted list would still be 21 rows with nothing marking TBN, inch and mm apart. Two fields instead: Bit type (`kind`: tbn, inch, mm, custom), then that type's size list (`bit_tbn`, `bit_inch`, `bit_mm`, shown only for their type). Short lists, and short titles that fit the docked dialog's narrow dropdown. The ids (`em-1/8`, `tbn-r1/32-5.38`) are unchanged.
 - Settings saved by 0.4.8 (the remembered bit, a check in progress) name the bit in one `bit` field; `upgrade()` moves it into the new fields.
 
+## 1.0.1
+- SolidCraft 0.63's `x-solidcraft-dialog: false` (show-panel) and `x-solidcraft-submit-label` (Check, Apply) are used: 0.60.2 accepts and ignores them (checked with its CLI), so no `min_host_version` is needed. `plugin.preview` left `runtime.commands` (never called).
+- Not yet `host_ui: false` for Apply: hosts before 0.63 refuse an entry that sets it, which would strand 0.60–0.62 users on an update they can't install. The never-shown "Fixed" panel stays until then.
+
 ## 1.0.0
 - **The panel closes after Apply** (Mark: a panel with nothing left to do shouldn't stay up). It replaces 0.4.0's "Fixed" panel. That panel stays declared but is never shown: its table naming Apply as on-select is what keeps Apply off the ribbon.
 

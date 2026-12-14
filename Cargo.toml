@@ -1,6 +1,6 @@
 [package]
 name = "inlay-fit"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 description = "Checks an inlay shape against your router bit and makes a version both the pocket and the plug can be cut from"
 license = "MIT"

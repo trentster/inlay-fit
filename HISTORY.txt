@@ -1,3 +1,4 @@
+-------  2026-12-14 1.0.1: Check/Apply labels, panel button without dialog, no plugin.preview
 -------  2026-12-11 1.0.0: panel closes after Apply; first release
 -------  2026-12-11 0.4.10: shorter sketch names
 -------  2026-12-11 0.4.9: bit type, then size (after the commits below; git history not carried)

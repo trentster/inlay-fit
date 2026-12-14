@@ -1,7 +1,7 @@
 {
   "id": "inlay-fit",
   "name": "Inlay Fit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Checks an inlay shape against your router bit, shows every spot the bit can't cut, and makes a version that both the pocket and the plug can be cut from.",
   "capabilities": [
     "commands@0.2",
@@ -22,7 +22,6 @@
       "browser.move",
       "browser.ungroup",
       "browser.visibility",
-      "plugin.preview",
       "sketch.arc.center_point",
       "sketch.create",
       "sketch.finish",
@@ -354,7 +353,8 @@
               "unit": "mm",
               "x-solidcraft-section": "Fit"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Check"
         }
       },
       {
@@ -407,7 +407,8 @@
               }
             }
           },
-          "additionalProperties": true
+          "additionalProperties": true,
+          "x-solidcraft-submit-label": "Apply"
         },
         "dialog_hook": true
       },
@@ -431,7 +432,8 @@
           "description": "Bring back the Inlay Fit panel, with the check in progress",
           "x-solidcraft-icon": "icons/inlay-panel.svg",
           "properties": {},
-          "additionalProperties": true
+          "additionalProperties": true,
+          "x-solidcraft-dialog": false
         }
       }
     ],

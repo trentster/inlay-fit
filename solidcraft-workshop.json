@@ -3,7 +3,7 @@
   "id": "inlay-fit",
   "name": "Inlay Fit",
   "kind": "plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "licence": "MIT",
   "min_app_version": "0.60.0",
   "summary": "Checks an inlay shape against your router bit, shows what it can't cut, and makes a pocket and mirrored plug that fit.",
@@ -25,7 +25,6 @@
     "commands:appearance",
     "commands:browser",
     "commands:document",
-    "commands:plugin",
     "commands:sketch",
     "commands:storage",
     "commands:surface",
@@ -33,7 +32,7 @@
   ],
   "files": [
     {
-      "asset": "inlay-fit-1.0.0.zip",
+      "asset": "inlay-fit-1.0.1.zip",
       "role": "package"
     },
     {
